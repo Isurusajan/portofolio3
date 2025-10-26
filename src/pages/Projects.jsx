@@ -6,7 +6,18 @@ const Projects = () => {
 
   const projects = [
     {
-      id: 1,
+  id: 1,
+  title: 'AI Study Buddy',
+  description: 'An intelligent learning platform powered by AI that transforms study materials into interactive quizzes and competitive learning sessions. Features real-time multiplayer battles, smart content generation, and personalized analytics.',
+  image: '/assets/projects/studybuddy.png',
+  technologies: ['React', 'Node.js', 'MongoDB', 'Google Gemini API', 'Socket.IO', 'Tailwind CSS', 'AWS Amplify', 'Cloudinary'],
+  category: 'Full Stack',
+  github: 'https://github.com/Isurusajan/Ai-Study-Buddy.git',
+  demo: 'https://main.d1dg86wxbzr6zt.amplifyapp.com',
+  featured: true,
+},
+    {
+      id: 2,
       title: 'Theater-Seat-Booking-System',
 description: 'A full-stack theater seat booking system built with React, Spring Boot, and MongoDB. It allows users to browse movies, select showtimes, reserve seats, and complete bookings. ',
 image: '/assets/projects/seat booking.png',
@@ -17,7 +28,7 @@ image: '/assets/projects/seat booking.png',
       featured: true,
     },
     {
-      id: 2,
+      id: 3,
       title: 'Conference-management-itum-website',
       description: 'A comprehensive web-based conference management system that streamlines the organization and administration of academic or professional conferences. It allows participants to register, view conference schedules, register for sessions, and check in using QR codes. Admins can manage sessions, participants, and generate reports efficiently.',
       image: '/assets/projects/conference management.png',
@@ -28,7 +39,7 @@ image: '/assets/projects/seat booking.png',
       featured: true,
     },
     {
-      id: 3,
+      id: 4,
       title: 'AI Image generator',
       description: 'The AI Image Generator is a full-stack web application that allows users to generate high-quality, realistic images from text prompts using artificial intelligence. Built with the MERN stack (MongoDB, Express.js, React.js, and Node.js), the app integrates with the Replicate API to access advanced image generation models. Users can enter a creative prompt, generate a custom image, and view or save the results in a visually clean interface.',
       image: '/assets/projects/image generator.png',
