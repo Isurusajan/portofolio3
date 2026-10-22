@@ -6,7 +6,7 @@ import porto from '../assets/porto.jpg';
 const Home = () => {
   // Roles for Typewriter Effect
   const roles = [
-    'Full Stack & SaaS Developer',
+    'Full Stack Developer',
     'Spring Boot & Microservices Specialist',
     'React & React Native Developer',
     'IT Undergraduate @ ITUM Moratuwa',
@@ -42,14 +42,14 @@ const Home = () => {
   const featuredTeasers = [
     {
       title: 'Wevili',
-      subtitle: 'Plantation Management SaaS (Spring Boot + Docker + CrewAI)',
-      category: 'Full Stack SaaS',
+      subtitle: 'Plantation Management Platform (Spring Boot + Docker + CrewAI)',
+      category: 'Full Stack',
       link: '/projects',
     },
     {
       title: 'AttendWatch',
-      subtitle: 'Biometric Attendance SaaS Platform (Multi-tenant + DigitalOcean)',
-      category: 'Full Stack SaaS',
+      subtitle: 'Biometric Attendance Platform (Multi-tenant + DigitalOcean)',
+      category: 'Full Stack',
       link: '/projects',
     },
     {
@@ -203,7 +203,7 @@ const Home = () => {
         {/* Stats Section */}
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {[
-            { number: '8+', label: 'Projects Built', desc: 'SaaS, Microservices & AI' },
+            { number: '8+', label: 'Projects Built', desc: 'Full Stack, AI & Mobile' },
             { number: '1+', label: 'Years Experience', desc: 'Hands-on Production Dev' },
             { number: '3+', label: 'Team Collaborations', desc: 'Agile, Docker & CI/CD' },
             { number: 'ITUM', label: 'Moratuwa Campus', desc: 'Information Technology' },
