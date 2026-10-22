@@ -6,10 +6,10 @@ import porto from '../assets/porto.jpg';
 const Home = () => {
   // Roles for Typewriter Effect
   const roles = [
-    'Full Stack Developer',
-    'MERN Stack Specialist',
-    'Java & Spring Boot Developer',
-    'IT Undergraduate @ ITUM',
+    'Full Stack & SaaS Developer',
+    'Spring Boot & Microservices Specialist',
+    'React & React Native Developer',
+    'IT Undergraduate @ ITUM Moratuwa',
   ];
 
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
@@ -41,21 +41,21 @@ const Home = () => {
   // Featured projects preview
   const featuredTeasers = [
     {
-      title: 'Mian_Taste',
-      subtitle: 'Smart Restaurant Management System (MERN + Socket.io)',
-      category: 'Full Stack',
+      title: 'Wevili',
+      subtitle: 'Plantation Management SaaS (Spring Boot + Docker + CrewAI)',
+      category: 'Full Stack SaaS',
       link: '/projects',
     },
     {
-      title: 'AI Study Buddy',
-      subtitle: 'Intelligent Learning & Quiz Battle Platform (Gemini AI)',
-      category: 'Full Stack / AI',
+      title: 'AttendWatch',
+      subtitle: 'Biometric Attendance SaaS Platform (Multi-tenant + DigitalOcean)',
+      category: 'Full Stack SaaS',
       link: '/projects',
     },
     {
-      title: 'Theater Seat Booking',
-      subtitle: 'Movie Booking System (React + Spring Boot + Stripe)',
-      category: 'Full Stack',
+      title: 'Dalupotha Estate System',
+      subtitle: 'Tea Estate Logistics & Mobile App (React Native + Spring Boot)',
+      category: 'Mobile & Web',
       link: '/projects',
     },
   ];
@@ -203,9 +203,9 @@ const Home = () => {
         {/* Stats Section */}
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {[
-            { number: '6+', label: 'Projects Built', desc: 'MERN, Spring Boot & AI' },
-            { number: '1+', label: 'Years Experience', desc: 'Hands-on Development' },
-            { number: '3+', label: 'Team Collaborations', desc: 'Agile & Git Workflows' },
+            { number: '8+', label: 'Projects Built', desc: 'SaaS, Microservices & AI' },
+            { number: '1+', label: 'Years Experience', desc: 'Hands-on Production Dev' },
+            { number: '3+', label: 'Team Collaborations', desc: 'Agile, Docker & CI/CD' },
             { number: 'ITUM', label: 'Moratuwa Campus', desc: 'Information Technology' },
           ].map((stat, index) => (
             <div

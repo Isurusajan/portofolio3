@@ -1,75 +1,167 @@
-import React, { useState, useMemo } from 'react';
-import { ExternalLink, Github, Search, Sparkles, Code2, Globe } from 'lucide-react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { 
+  ExternalLink, 
+  Github, 
+  Search, 
+  Sparkles, 
+  Code2, 
+  Globe, 
+  Server, 
+  Shield, 
+  Layers, 
+  Smartphone,
+  Images,
+  ChevronLeft,
+  ChevronRight,
+  X
+} from 'lucide-react';
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [modalGallery, setModalGallery] = useState(null);
+
+  // Close gallery on Escape key, navigate with Arrow keys
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (!modalGallery) return;
+      if (e.key === 'Escape') setModalGallery(null);
+      if (e.key === 'ArrowRight') {
+        setModalGallery((prev) => ({
+          ...prev,
+          currentIndex: (prev.currentIndex + 1) % prev.images.length,
+        }));
+      }
+      if (e.key === 'ArrowLeft') {
+        setModalGallery((prev) => ({
+          ...prev,
+          currentIndex: (prev.currentIndex - 1 + prev.images.length) % prev.images.length,
+        }));
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [modalGallery]);
 
   const projects = [
     {
       id: 1,
-      title: 'Mian_Taste - Smart Restaurant Management System',
+      title: 'Wevili – Plantation Management SaaS',
+      description: 'A microservices-based SaaS platform digitizing plantation estate data, automated cost analysis, and daily muster workflows. Containerized with Docker with automated CI/CD deployments to DigitalOcean via GitHub Actions, integrating CrewAI for intelligent estate analytics.',
+      image: '/assets/projects/wevili.png',
+      fallbackIcon: 'Layers',
+      technologies: ['React', 'Spring Boot', 'PostgreSQL', 'Docker', 'GitHub Actions', 'DigitalOcean', 'CrewAI', 'Microservices'],
+      category: 'Full Stack',
+      secondaryCategory: 'AI / Intelligent Systems',
+      github: 'https://github.com/Isurusajan',
+      demo: 'https://www.wevili.com',
+      featured: true,
+    },
+    {
+      id: 2,
+      title: 'AttendWatch – Biometric Attendance SaaS',
+      description: 'A multi-tenant attendance management platform integrating local web-based biometric fingerprint scanning. Features secured role-based dashboards, tenant data isolation, and automated Docker CI/CD deployments to DigitalOcean.',
+      image: '/assets/projects/attendwatch-hardware.png',
+      gallery: [
+        { url: '/assets/projects/attendwatch-hardware.png', caption: 'Hardware Fingerprint Sensor & Real-time Live Matching' },
+        { url: '/assets/projects/attendwatch-dashboard.png', caption: 'Executive Attendance Analytics & Overview Dashboard' },
+        { url: '/assets/projects/attendwatch-calendar.png', caption: 'Interactive Shift & Attendance Monthly Calendar' },
+        { url: '/assets/projects/attendwatch-enroll.png', caption: 'Biometric Enrollment & Live Scanner Verification' },
+        { url: '/assets/projects/attendwatch-protocol.png', caption: 'Web-to-Device Custom Protocol Handler (fingerprint://)' },
+      ],
+      fallbackIcon: 'Shield',
+      technologies: ['React', 'Spring Boot', 'PostgreSQL', 'Docker', 'GitHub Actions', 'DigitalOcean', 'Biometrics', 'Multi-tenant'],
+      category: 'Full Stack',
+      secondaryCategory: null,
+      github: 'https://github.com/Isurusajan',
+      demo: 'https://www.attendwatch.com',
+      featured: true,
+    },
+    {
+      id: 3,
+      title: 'Dalupotha – Tea Estate Management & Logistics',
+      description: 'A comprehensive tea estate operations platform featuring an offline-first React Native mobile app for field data collection with Infobip push notifications, paired with a manager web portal for live logistics monitoring, automated financial payouts, and inventory control.',
+      image: '/assets/projects/dalupotha.png',
+      fallbackIcon: 'Smartphone',
+      technologies: ['Java Spring Boot', 'React.js', 'React Native', 'Supabase', 'PostgreSQL', 'Docker', 'Infobip'],
+      category: 'Full Stack',
+      secondaryCategory: 'Mobile',
+      github: 'https://github.com/Isurusajan',
+      demo: 'http://188.166.231.80',
+      featured: true,
+    },
+    {
+      id: 4,
+      title: 'Mian_Taste – Smart Restaurant Management System',
       description: 'A comprehensive full-stack restaurant platform built with the MERN stack for Grand Minato Restaurant. Features real-time order tracking, QR code table ordering, table reservations, kitchen display system, inventory tracking, and an analytics dashboard with Socket.io integration.',
       image: '/assets/projects/miantaste.png',
       technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.io', 'Recharts', 'Tailwind CSS', 'AWS'],
       category: 'Full Stack',
+      secondaryCategory: null,
       github: 'https://github.com/Shashmi07/Mian_Taste.git',
       demo: 'http://mian-taste-restaurant.s3-website-us-east-1.amazonaws.com/',
       featured: true,
     },
     {
-      id: 2,
+      id: 5,
       title: 'AI Study Buddy',
       description: 'An intelligent learning platform powered by Google Gemini AI that transforms study materials into interactive quizzes and competitive learning sessions. Features real-time multiplayer battles, smart content generation, and personalized performance analytics.',
       image: '/assets/projects/studybuddy.png',
       technologies: ['React', 'Node.js', 'MongoDB', 'Google Gemini API', 'Socket.IO', 'Tailwind CSS', 'AWS Amplify', 'Cloudinary'],
       category: 'AI / Intelligent Systems',
+      secondaryCategory: 'Full Stack',
       github: 'https://github.com/Isurusajan/Ai-Study-Buddy.git',
       demo: 'https://main.d1dg86wxbzr6zt.amplifyapp.com',
       featured: true,
     },
     {
-      id: 3,
+      id: 6,
       title: 'Theater Seat Booking System',
       description: 'A full-stack cinema seat reservation platform built with React, Spring Boot, and MongoDB. Enables movie browsing, showtime selection, interactive real-time seat reservation, and simulated Stripe checkout processing.',
       image: '/assets/projects/seat booking.png',
       technologies: ['React', 'Spring Boot', 'Java', 'MongoDB', 'Stripe', 'Tailwind CSS'],
       category: 'Full Stack',
+      secondaryCategory: null,
       github: 'https://github.com/Isurusajan/Theater-Seat-Booking-System.git',
-      demo: null, // Cleanly marked as repository/in-progress
-      featured: true,
+      demo: null,
+      featured: false,
     },
     {
-      id: 4,
+      id: 7,
       title: 'Conference Management System (ITUM)',
       description: 'A web-based conference management system streamlining organization and administration of academic symposiums. Supports participant registration, session scheduling, QR code attendance check-in, and automated reporting.',
       image: '/assets/projects/conference management.png',
       technologies: ['HTML5', 'JavaScript', 'CSS3', 'PHP', 'MySQL'],
       category: 'Frontend',
+      secondaryCategory: null,
       github: 'https://github.com/Isurusajan/Conference-management-itum-website',
       demo: null,
       featured: false,
     },
     {
-      id: 5,
+      id: 8,
       title: 'AI Image Generator',
       description: 'A full-stack generative AI application allowing users to synthesize high-resolution imagery from natural language prompts. Integrates Replicate API models with a MERN stack backend and responsive gallery interface.',
       image: '/assets/projects/image generator.png',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Replicate API', 'Tailwind CSS'],
       category: 'AI / Intelligent Systems',
+      secondaryCategory: 'Full Stack',
       github: 'https://github.com/Isurusajan/Image-generator.git',
       demo: null,
-      featured: true,
+      featured: false,
     },
   ];
 
-  const categories = ['All', 'Full Stack', 'AI / Intelligent Systems', 'Frontend'];
+  const categories = ['All', 'Full Stack', 'AI / Intelligent Systems', 'Mobile', 'Frontend'];
 
   // Filter & Search logic
   const filteredProjects = useMemo(() => {
     return projects.filter((project) => {
       const matchesCategory =
-        activeFilter === 'All' || project.category === activeFilter;
+        activeFilter === 'All' ||
+        project.category === activeFilter ||
+        project.secondaryCategory === activeFilter;
       const query = searchQuery.toLowerCase();
       const matchesSearch =
         !query ||
@@ -179,20 +271,50 @@ const Projects = () => {
               >
                 <div>
                   {/* Image container */}
-                  <div className="relative overflow-hidden aspect-video bg-slate-950">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      onError={(e) => {
-                        // fallback if local image has whitespace/missing
-                        e.target.style.display = 'none';
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
+                  <div 
+                    onClick={() => {
+                      if (project.gallery && project.gallery.length > 0) {
+                        setModalGallery({
+                          title: project.title,
+                          images: project.gallery,
+                          currentIndex: 0,
+                        });
+                      }
+                    }}
+                    className={`relative overflow-hidden aspect-video bg-gradient-to-br from-slate-950 via-[#0a1224] to-slate-950 flex items-center justify-center ${
+                      project.gallery ? 'cursor-pointer' : ''
+                    }`}
+                  >
+                    {/* Stylized Fallback Cover */}
+                    <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center select-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/20 via-slate-950/60 to-slate-950">
+                      <div className="w-14 h-14 rounded-2xl bg-blue-600/10 border border-blue-500/30 flex items-center justify-center text-cyan-400 mb-2 shadow-lg shadow-blue-500/10 group-hover:scale-110 transition-transform duration-300">
+                        {project.fallbackIcon === 'Shield' ? (
+                          <Shield size={26} />
+                        ) : project.fallbackIcon === 'Smartphone' ? (
+                          <Smartphone size={26} />
+                        ) : (
+                          <Layers size={26} />
+                        )}
+                      </div>
+                      <span className="text-xs font-mono font-medium text-slate-400 max-w-[200px] truncate">
+                        {project.title.split('–')[0]}
+                      </span>
+                    </div>
+
+                    {project.image && (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 relative z-10"
+                        onError={(e) => {
+                          e.target.style.display = 'none';
+                        }}
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent z-10 pointer-events-none" />
                     
                     {/* Category pill */}
-                    <div className="absolute top-3 left-3">
+                    <div className="absolute top-3 left-3 z-20">
                       <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-slate-950/80 backdrop-blur-md text-cyan-300 border border-slate-700/60 shadow">
                         {project.category}
                       </span>
@@ -200,11 +322,31 @@ const Projects = () => {
 
                     {/* Featured star */}
                     {project.featured && (
-                      <div className="absolute top-3 right-3">
+                      <div className="absolute top-3 right-3 z-20">
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 backdrop-blur-md flex items-center gap-1">
                           <Sparkles size={11} /> Featured
                         </span>
                       </div>
+                    )}
+
+                    {/* Gallery Badge */}
+                    {project.gallery && project.gallery.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setModalGallery({
+                            title: project.title,
+                            images: project.gallery,
+                            currentIndex: 0,
+                          });
+                        }}
+                        className="absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-slate-950/90 backdrop-blur-md text-cyan-300 border border-cyan-500/40 shadow-lg flex items-center gap-1.5 hover:bg-cyan-500/20 hover:text-white transition-all cursor-pointer"
+                        title="Click to view all screenshots"
+                      >
+                        <Images size={13} className="text-cyan-400" />
+                        <span>{project.gallery.length} Screenshots</span>
+                      </button>
                     )}
                   </div>
 
@@ -267,6 +409,104 @@ const Projects = () => {
           </div>
         )}
       </div>
+
+      {/* Screenshot Lightbox Modal */}
+      {modalGallery && (
+        <div 
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 animate-fadeInUp"
+          onClick={() => setModalGallery(null)}
+        >
+          {/* Top Bar */}
+          <div 
+            className="flex items-center justify-between max-w-6xl w-full mx-auto pb-4 border-b border-slate-800/80 z-10"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <span className="gradient-text">{modalGallery.title}</span>
+              </h3>
+              <p className="text-xs text-slate-400 font-mono mt-0.5">
+                Screenshot {modalGallery.currentIndex + 1} of {modalGallery.images.length} • {modalGallery.images[modalGallery.currentIndex].caption}
+              </p>
+            </div>
+            
+            <button
+              onClick={() => setModalGallery(null)}
+              className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+              aria-label="Close modal"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          {/* Main Image Stage with Next/Prev Controls */}
+          <div 
+            className="relative flex-1 flex items-center justify-center max-w-6xl w-full mx-auto my-4 overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Prev button */}
+            <button
+              onClick={() => {
+                setModalGallery((prev) => ({
+                  ...prev,
+                  currentIndex: (prev.currentIndex - 1 + prev.images.length) % prev.images.length,
+                }));
+              }}
+              className="absolute left-2 sm:left-4 z-20 p-3 rounded-full bg-slate-950/80 hover:bg-blue-600/80 border border-slate-800 text-white shadow-xl transition-all"
+              aria-label="Previous screenshot"
+            >
+              <ChevronLeft size={24} />
+            </button>
+
+            {/* Main Current Screenshot */}
+            <div className="max-h-[68vh] max-w-full flex items-center justify-center">
+              <img
+                src={modalGallery.images[modalGallery.currentIndex].url}
+                alt={modalGallery.images[modalGallery.currentIndex].caption}
+                className="max-h-[68vh] max-w-full object-contain rounded-xl shadow-2xl border border-slate-800/60"
+              />
+            </div>
+
+            {/* Next button */}
+            <button
+              onClick={() => {
+                setModalGallery((prev) => ({
+                  ...prev,
+                  currentIndex: (prev.currentIndex + 1) % prev.images.length,
+                }));
+              }}
+              className="absolute right-2 sm:right-4 z-20 p-3 rounded-full bg-slate-950/80 hover:bg-blue-600/80 border border-slate-800 text-white shadow-xl transition-all"
+              aria-label="Next screenshot"
+            >
+              <ChevronRight size={24} />
+            </button>
+          </div>
+
+          {/* Bottom Thumbnail Strip */}
+          <div 
+            className="max-w-4xl w-full mx-auto flex items-center justify-center gap-3 overflow-x-auto py-2 z-10"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {modalGallery.images.map((img, idx) => (
+              <button
+                key={idx}
+                onClick={() => setModalGallery((prev) => ({ ...prev, currentIndex: idx }))}
+                className={`relative rounded-lg overflow-hidden border-2 transition-all flex-shrink-0 w-20 sm:w-24 aspect-video ${
+                  modalGallery.currentIndex === idx
+                    ? 'border-cyan-400 scale-105 shadow-md shadow-cyan-500/25'
+                    : 'border-slate-800 opacity-50 hover:opacity-100'
+                }`}
+              >
+                <img
+                  src={img.url}
+                  alt={img.caption}
+                  className="w-full h-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 };
