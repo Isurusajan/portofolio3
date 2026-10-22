@@ -1,121 +1,221 @@
 import React from 'react';
-import { Code2, Database, Globe, Smartphone, Brain, Users } from 'lucide-react';
+import { 
+  Code2, 
+  Database, 
+  Globe, 
+  Layers, 
+  GraduationCap, 
+  CheckCircle2, 
+  Sparkles, 
+  Terminal, 
+  Cpu, 
+  Workflow 
+} from 'lucide-react';
 
 const About = () => {
-  const skills = [
+  const skillCategories = [
     {
-      category: 'Frontend Development',
+      category: 'Frontend Engineering',
       icon: Globe,
-      technologies: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Vue.js'],
-      color: 'text-blue-400 bg-blue-500/10',
+      color: 'from-blue-500/20 to-cyan-500/10 text-cyan-400 border-cyan-500/30',
+      technologies: ['React.js', 'Tailwind CSS', 'JavaScript (ES6+)', 'TypeScript', 'HTML5 / CSS3', 'Vite'],
     },
     {
-      category: 'Backend Development',
+      category: 'Backend & APIs',
       icon: Database,
-      technologies: ['Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'Express'],
-      color: 'text-green-400 bg-green-500/10',
+      color: 'from-emerald-500/20 to-teal-500/10 text-emerald-400 border-emerald-500/30',
+      technologies: ['Node.js', 'Express.js', 'Java', 'Spring Boot', 'RESTful APIs', 'Socket.io'],
     },
     {
-      category: 'Mobile Development',
-      icon: Smartphone,
-      technologies: ['React Native', 'Flutter', 'iOS', 'Android', 'Expo'],
-      color: 'text-purple-400 bg-purple-500/10',
+      category: 'Databases & Cloud',
+      icon: Layers,
+      color: 'from-purple-500/20 to-indigo-500/10 text-purple-400 border-purple-500/30',
+      technologies: ['MongoDB', 'MySQL', 'PostgreSQL', 'AWS (S3 / Amplify)', 'Cloudinary'],
     },
     {
-      category: 'Tools & Others',
-      icon: Code2,
-      technologies: ['Git', 'Docker', 'AWS', 'Firebase', 'Figma'],
-      color: 'text-orange-400 bg-orange-500/10',
+      category: 'Tools & DevOps',
+      icon: Terminal,
+      color: 'from-amber-500/20 to-orange-500/10 text-amber-400 border-amber-500/30',
+      technologies: ['Git & GitHub', 'Postman', 'Docker (Basics)', 'VS Code', 'Agile / Scrum', 'Linux (Basics)'],
+    },
+  ];
+
+  const highlights = [
+    {
+      title: 'Quick Adaptability',
+      description: 'Quickly grasp new frameworks, libraries, and design patterns to solve real business challenges.',
+    },
+    {
+      title: 'Full Stack Perspective',
+      description: 'Comfortable working across the entire stack, from responsive UI design to database schemas.',
+    },
+    {
+      title: 'Team-First Mindset',
+      description: 'Experienced in collaborative student projects using Git branches, code reviews, and Agile sprints.',
+    },
+    {
+      title: 'Code Quality Focus',
+      description: 'Committed to writing readable, maintainable, modular, and self-documenting code.',
     },
   ];
 
   return (
-    <section className="section-padding">
-      <div className="container-width">
+    <section className="section-padding min-h-screen relative">
+      {/* Background ambient light */}
+      <div className="absolute top-40 left-10 w-[450px] h-[450px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+
+      <div className="container-width px-4 sm:px-6 lg:px-8">
+        
         {/* Header */}
         <div className="text-center space-y-4 mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-white">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-blue-500/30 text-cyan-300 text-xs font-mono font-medium">
+            <Sparkles size={13} className="text-cyan-400" />
+            <span>BACKGROUND & COMPETENCIES</span>
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
             About <span className="gradient-text">Me</span>
           </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Dedicated and curious software engineering undergraduate with a passion for building impactful digital solutions.
+          <p className="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            A driven developer crafting digital products with modern web technologies and clean architecture.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Personal Story */}
-          <div className="space-y-8">
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-white flex items-center">
-                <Brain className="mr-3 text-blue-400" size={32} />
-                My Journey
-              </h2>
-              <div className="prose prose-lg text-gray-300 space-y-4">
-                <p>
-                  I’m currently pursuing my Higher National Diploma at Institute of Technology University of Moratuwa, specializing in Information Technology. Over the past few years, I’ve developed strong skills in both frontend and backend development through coursework, projects, and self-learning.
-                </p>
-                <p>
-                  My interest in tech began with a fascination for how digital products are built. Since then, I’ve explored various areas of development — from web and mobile applications to databases and cloud technologies.
-                </p>
-                <p>
-                  As I prepare for my internship, I’m eager to apply my technical knowledge in a real-world environment and gain hands-on experience working in a collaborative team.
-                </p>
+        {/* Story & Education Grid */}
+        <div className="grid lg:grid-cols-12 gap-8 mb-16 items-start">
+          
+          {/* Personal Journey */}
+          <div className="lg:col-span-7 glass-card p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+            <div className="flex items-center gap-3 pb-3 border-b border-slate-800/80">
+              <div className="p-2.5 rounded-xl bg-blue-500/10 text-cyan-400">
+                <Workflow size={22} />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-white">Engineering Journey</h2>
+                <p className="text-xs text-slate-400 font-mono">From Curiosity to Real-World Code</p>
               </div>
             </div>
 
-            {/* Career Aspirations */}
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold text-white flex items-center">
-                <Users className="mr-3 text-teal-400" size={28} />
-                Career Aspirations
-              </h3>
-              <p className="text-gray-300 leading-relaxed">
-                I aim to become a well-rounded full-stack developer who can contribute to building scalable and user-friendly applications. I’m particularly interested in learning from industry experts during my internship and continuing to grow in areas like cloud computing and system design.
+            <div className="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4">
+              <p>
+                My passion for software engineering started with curiosity about how the systems and digital tools 
+                we use every day function behind the scenes. Over the course of my academic journey, I transitioned 
+                from theoretical concepts to building end-to-end full-stack applications.
+              </p>
+              <p>
+                I thrive in the intersection of <strong className="text-white">interactive frontend engineering</strong> and 
+                <strong className="text-white"> scalable backend microservices</strong>. Whether it’s integrating real-time 
+                WebSockets for live order management, working with Gemini AI APIs, or implementing payment flows, 
+                I enjoy engineering solutions that solve practical problems.
+              </p>
+              <p>
+                As I prepare to take on my <strong className="text-cyan-400">Software Engineering Internship</strong>, 
+                I am eager to contribute fresh energy, strong foundational skills, and a dedication to continuous growth.
               </p>
             </div>
           </div>
 
-          {/* Skills Grid */}
-          <div className="space-y-8">
-            <h2 className="text-3xl font-bold text-white">Technical Skills</h2>
-            <div className="grid gap-6">
-              {skills.map((skill, index) => {
-                const IconComponent = skill.icon;
-                return (
-                  <div
-                    key={index}
-                    className="glass-effect p-6 rounded-xl hover:bg-gray-700/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10"
-                  >
-                    <div className="flex items-center mb-4">
-                      <div className={`p-3 rounded-lg ${skill.color} mr-4`}>
-                        <IconComponent size={24} />
+          {/* Education Card */}
+          <div className="lg:col-span-5 glass-card p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+            <div className="flex items-center gap-3 pb-3 border-b border-slate-800/80">
+              <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400">
+                <GraduationCap size={22} />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-white">Education</h2>
+                <p className="text-xs text-slate-400 font-mono">Academic Foundation</p>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/10 text-cyan-400 font-medium">
+                    Higher National Diploma / NDT
+                  </span>
+                  <span className="text-xs text-slate-500 font-mono">Undergraduate</span>
+                </div>
+                <h3 className="text-base font-bold text-white leading-snug">
+                  Institute of Technology, University of Moratuwa (ITUM)
+                </h3>
+                <p className="text-xs text-slate-300">
+                  Specialization: <strong>Information Technology</strong>
+                </p>
+                <div className="pt-2 text-xs text-slate-400 border-t border-slate-800/60">
+                  <span className="font-semibold text-slate-300">Core Coursework:</span> Data Structures & Algorithms, Object-Oriented Programming (Java), Web Development, Database Management (DBMS), Systems Analysis & Design.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Technical Skills Section */}
+        <div className="mb-16">
+          <div className="text-center mb-10 space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+              Technical <span className="gradient-text">Skills & Technologies</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-400">Languages, frameworks, and developer tools in my tech stack</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {skillCategories.map((group, idx) => {
+              const Icon = group.icon;
+              return (
+                <div
+                  key={idx}
+                  className="glass-card p-6 rounded-2xl card-hover border border-slate-800 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center gap-3 mb-5">
+                      <div className={`p-3 rounded-xl bg-gradient-to-br ${group.color} border`}>
+                        <Icon size={20} />
                       </div>
-                      <h3 className="text-xl font-semibold text-white">
-                        {skill.category}
-                      </h3>
+                      <h3 className="text-base font-bold text-white">{group.category}</h3>
                     </div>
+
                     <div className="flex flex-wrap gap-2">
-                      {skill.technologies.map((tech, techIndex) => (
+                      {group.technologies.map((tech, techIdx) => (
                         <span
-                          key={techIndex}
-                          className="px-3 py-1 bg-gray-700/50 text-gray-300 rounded-full text-sm font-medium hover:bg-gray-600/50 transition-colors duration-200"
+                          key={techIdx}
+                          className="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-950/70 text-slate-300 border border-slate-800 hover:border-cyan-500/40 hover:text-white transition-colors"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Experience Timeline */}
-        {/* Removed for now since you're seeking your first internship */}
+        {/* What I Bring to the Table */}
+        <div className="glass-card p-6 sm:p-10 rounded-2xl border border-slate-800">
+          <div className="text-center max-w-xl mx-auto mb-8 space-y-2">
+            <h2 className="text-2xl font-bold text-white">What I Bring to the Team</h2>
+            <p className="text-xs sm:text-sm text-slate-400">Core strengths I bring as a software engineering candidate</p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {highlights.map((item, index) => (
+              <div key={index} className="p-4 rounded-xl bg-slate-950/50 border border-slate-800/70 space-y-2">
+                <div className="flex items-center gap-2 text-emerald-400">
+                  <CheckCircle2 size={18} />
+                  <h4 className="text-sm font-bold text-white">{item.title}</h4>
+                </div>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
     </section>
   );
 };
 
 export default About;
+
