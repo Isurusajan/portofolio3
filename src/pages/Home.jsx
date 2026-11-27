@@ -53,7 +53,13 @@ const Home = () => {
       link: '/projects',
     },
     {
-      title: 'Dalupotha Estate System',
+      title: 'Person Re-ID System',
+      subtitle: 'Multi-Camera Person Tracking & Surveillance (YOLOv8 + PyTorch)',
+      category: 'AI / CV',
+      link: '/projects',
+    },
+    {
+      title: 'Dalupotha Estate',
       subtitle: 'Tea Estate Logistics & Mobile App (React Native + Spring Boot)',
       category: 'Mobile & Web',
       link: '/projects',
@@ -203,7 +209,7 @@ const Home = () => {
         {/* Stats Section */}
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {[
-            { number: '8+', label: 'Projects Built', desc: 'Full Stack, AI & Mobile' },
+            { number: '9+', label: 'Projects Built', desc: 'Full Stack, AI & Mobile' },
             { number: '1+', label: 'Years Experience', desc: 'Hands-on Production Dev' },
             { number: '3+', label: 'Team Collaborations', desc: 'Agile, Docker & CI/CD' },
             { number: 'ITUM', label: 'Moratuwa Campus', desc: 'Information Technology' },
@@ -241,7 +247,7 @@ const Home = () => {
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 pt-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-6">
             {featuredTeasers.map((p, idx) => (
               <Link
                 key={idx}

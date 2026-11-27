@@ -10,6 +10,7 @@ import {
   Shield, 
   Layers, 
   Smartphone,
+  Camera,
   Images,
   ChevronLeft,
   ChevronRight,
@@ -107,6 +108,26 @@ const Projects = () => {
     },
     {
       id: 4,
+      title: 'Multi-Camera Person Re-Identification (Re-ID) System',
+      description: 'An end-to-end computer vision pipeline solving cross-camera identity tracking across CCTV networks in real time (25+ FPS on CPU). Integrates YOLOv8 and ByteTrack with MobileNetV3 appearance embeddings and torso/legs color histograms, featuring an automated forensic dossier with multi-angle snapshots and transition logging.',
+      image: '/assets/projects/person-reid.png',
+      gallery: [
+        { url: '/assets/projects/reid-dual-cam.png', caption: 'Dual-Camera Real-Time Re-ID Tracking Pipeline (25+ FPS on CPU)' },
+        { url: '/assets/projects/reid-forensic-dossier.png', caption: 'Automated Forensic Dossier & Cross-Camera Transition Logging' },
+        { url: '/assets/projects/reid-events-log.png', caption: 'Live Event Log, Re-ID Match Confidence & Timestamped Tracking' },
+        { url: '/assets/projects/reid-registry.png', caption: 'Person Identity Registry & Global ID Re-Identification Mapping' },
+        { url: '/assets/projects/reid-tuning-feed.png', caption: 'Streamlit Control Panel & Appearance Matching Parameter Tuning' },
+      ],
+      fallbackIcon: 'Camera',
+      technologies: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV', 'MobileNetV3', 'ByteTrack', 'Streamlit'],
+      category: 'AI / Intelligent Systems',
+      secondaryCategory: 'Full Stack',
+      github: 'https://github.com/isurusajan/multi-camera-person-reid',
+      demo: 'https://multi-camera-person-reid-f43czf5ksklhutz8kzezrw.streamlit.app/',
+      featured: true,
+    },
+    {
+      id: 5,
       title: 'Mian_Taste – Smart Restaurant Management System',
       description: 'A comprehensive full-stack restaurant platform built with the MERN stack for Grand Minato Restaurant. Features real-time order tracking, QR code table ordering, table reservations, kitchen display system, inventory tracking, and an analytics dashboard with Socket.io integration.',
       image: '/assets/projects/miantaste.png',
@@ -118,7 +139,7 @@ const Projects = () => {
       featured: true,
     },
     {
-      id: 5,
+      id: 6,
       title: 'AI Study Buddy',
       description: 'An intelligent learning platform powered by Google Gemini AI that transforms study materials into interactive quizzes and competitive learning sessions. Features real-time multiplayer battles, smart content generation, and personalized performance analytics.',
       image: '/assets/projects/studybuddy.png',
@@ -130,7 +151,7 @@ const Projects = () => {
       featured: true,
     },
     {
-      id: 6,
+      id: 7,
       title: 'Theater Seat Booking System',
       description: 'A full-stack cinema seat reservation platform built with React, Spring Boot, and MongoDB. Enables movie browsing, showtime selection, interactive real-time seat reservation, and simulated Stripe checkout processing.',
       image: '/assets/projects/seat booking.png',
@@ -142,7 +163,7 @@ const Projects = () => {
       featured: false,
     },
     {
-      id: 7,
+      id: 8,
       title: 'Conference Management System (ITUM)',
       description: 'A web-based conference management system streamlining organization and administration of academic symposiums. Supports participant registration, session scheduling, QR code attendance check-in, and automated reporting.',
       image: '/assets/projects/conference management.png',
@@ -154,7 +175,7 @@ const Projects = () => {
       featured: false,
     },
     {
-      id: 8,
+      id: 9,
       title: 'AI Image Generator',
       description: 'A full-stack generative AI application allowing users to synthesize high-resolution imagery from natural language prompts. Integrates Replicate API models with a MERN stack backend and responsive gallery interface.',
       image: '/assets/projects/image generator.png',
@@ -306,6 +327,8 @@ const Projects = () => {
                           <Shield size={26} />
                         ) : project.fallbackIcon === 'Smartphone' ? (
                           <Smartphone size={26} />
+                        ) : project.fallbackIcon === 'Camera' ? (
+                          <Camera size={26} />
                         ) : (
                           <Layers size={26} />
                         )}

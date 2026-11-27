@@ -18,25 +18,25 @@ const About = () => {
       category: 'Frontend Engineering',
       icon: Globe,
       color: 'from-blue-500/20 to-cyan-500/10 text-cyan-400 border-cyan-500/30',
-      technologies: ['React.js', 'Tailwind CSS', 'JavaScript (ES6+)', 'TypeScript', 'HTML5 / CSS3', 'Vite'],
+      technologies: ['React.js', 'React Native', 'Tailwind CSS', 'JavaScript (ES6+)', 'TypeScript', 'HTML5 / CSS3', 'Vite'],
     },
     {
       category: 'Backend & APIs',
       icon: Database,
       color: 'from-emerald-500/20 to-teal-500/10 text-emerald-400 border-emerald-500/30',
-      technologies: ['Node.js', 'Express.js', 'Java', 'Spring Boot', 'RESTful APIs', 'Socket.io'],
+      technologies: ['Java', 'Spring Boot', 'Node.js', 'Express.js', 'Python', 'RESTful APIs', 'Microservices', 'Socket.io'],
     },
     {
       category: 'Databases & Cloud',
       icon: Layers,
       color: 'from-purple-500/20 to-indigo-500/10 text-purple-400 border-purple-500/30',
-      technologies: ['MongoDB', 'MySQL', 'PostgreSQL', 'AWS (S3 / Amplify)', 'Cloudinary'],
+      technologies: ['PostgreSQL', 'MongoDB', 'Supabase', 'MySQL', 'DigitalOcean', 'AWS (S3 / Amplify)', 'Docker'],
     },
     {
-      category: 'Tools & DevOps',
+      category: 'DevOps & AI Tools',
       icon: Terminal,
       color: 'from-amber-500/20 to-orange-500/10 text-amber-400 border-amber-500/30',
-      technologies: ['Git & GitHub', 'Postman', 'Docker (Basics)', 'VS Code', 'Agile / Scrum', 'Linux (Basics)'],
+      technologies: ['Git & GitHub Actions', 'Docker CI/CD', 'PyTorch & YOLOv8', 'OpenCV', 'Postman', 'Streamlit', 'CrewAI'],
     },
   ];
 
